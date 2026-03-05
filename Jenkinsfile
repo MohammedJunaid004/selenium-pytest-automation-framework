@@ -3,12 +3,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
-            steps {
-                git 'https://github.com/MohammedJunaid004/selenium-pytest-automation-framework.git'
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
                 bat "pip install -r requirements.txt"
