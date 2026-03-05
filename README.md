@@ -31,7 +31,18 @@ pytest -v --browser=chrome
 Run smoke tests:
 
 pytest -v -m smoke
-
+selenium-pytest-automation-framework
+│
+├── config        # Configuration files
+├── pages         # Page Object Model classes
+├── tests         # Test cases
+├── utils         # Utilities (driver, logger, waits)
+├── test_data     # JSON test data
+├── reports       # HTML reports
+├── conftest.py   # Pytest fixtures
+├── pytest.ini    # Pytest configuration
+├── requirements.txt
+└── README.md
 Run parallel tests:
 
 pytest -n 2
