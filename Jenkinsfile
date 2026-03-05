@@ -3,15 +3,21 @@ pipeline {
 
     stages {
 
-        stage('Install Dependencies') {
+        stage('Checkout Code') {
             steps {
-                bat 'pip install -r requirements.txt'
+                git 'https://github.com/MohammedJunaid004/selenium-pytest-automation-framework.git'
             }
         }
 
-        stage('Run Automation Tests') {
+        stage('Install Dependencies') {
             steps {
-                bat 'pytest -v --browser=chrome --html=reports/report.html --self-contained-html'
+                bat "pip install -r requirements.txt"
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                bat "pytest -v --browser=chrome --html=reports/report.html --self-contained-html"
             }
         }
 
@@ -19,7 +25,7 @@ pipeline {
 
     post {
         always {
-            publishHTML([
+            publishHTML(target: [
                 reportDir: 'reports',
                 reportFiles: 'report.html',
                 reportName: 'Automation Test Report'
