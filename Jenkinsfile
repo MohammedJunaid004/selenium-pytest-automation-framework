@@ -5,13 +5,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat "python -m pip install -r requirements.txt"
+                bat "C:\\Users\\syeda\\anaconda3\\python.exe -m pip install -r requirements.txt"
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat "python -m pytest -v --browser=chrome --html=reports/report.html --self-contained-html"
+                bat "C:\\Users\\syeda\\anaconda3\\python.exe -m pytest -v --browser=chrome --html=reports/report.html --self-contained-html"
             }
         }
 
