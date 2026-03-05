@@ -38,5 +38,6 @@ def pytest_runtest_makereport(item, call):
             take_screenshot(driver, item.name)
 
 def pytest_configure(config):
-    config._metadata["Project Name"] = "Mini Automation Framework"
-    config._metadata["Tester"] = "Mohammed Junaid"
+    if hasattr(config, "_metadata"):
+        config._metadata["Project Name"] = "Mini Automation Framework"
+        config._metadata["Tester"] = "Mohammed Junaid"
